@@ -1,7 +1,7 @@
 package Ytkit::HeartBeat;
 
 ########################################################################
-# Copyright (C) 2025  yoku0825
+# Copyright (C) 2025, 2026  yoku0825
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License
@@ -125,7 +125,8 @@ sub run
                           $self->{schema}, $self->{table}, $self->{retention_period});
 
   my $count= 0;
-  while ()
+  my $count_for_exit= $self->{count};
+  while (--$count_for_exit)   ### When count=0, start from -1, then not escape from loop
   {
     $count++;
 
@@ -182,6 +183,7 @@ sub run
 
     sleep $self->{interval};
   }
+  _notef("process stopped by --count=%d", $self->{count});
 }
 
 sub check_read_only
@@ -239,6 +241,10 @@ sub _config
                        noarg => 1,
                        default => 0,
                        text => "Process exits when it faces something error even if it can be recovered by reconnect", },
+    count => { alias => ["count", "c"],
+               default => 0,
+               isa => qr/[0-9]+/,
+               text => "When --count times heartbeated, process exit (0 means don't exit by counter)", },
   };
   my $config= Ytkit::Config->new({ %$program_option, 
                                    %$Ytkit::Config::CONNECT_OPTION,

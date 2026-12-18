@@ -35,6 +35,10 @@ rpm: rpmbuild
 rpmbuild:
 	bash build.sh
 
+.PHONY: dpkg
+dpkg:
+	dpkg-buildpackage -us -uc -b
+
 define fatpack
 	cpanm --local-lib=~/perl5 local::lib && eval $$(perl -I ~/perl5/lib/perl5/ -Mlocal::lib)
 	rm -rf fatlib

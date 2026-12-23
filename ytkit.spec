@@ -1,6 +1,6 @@
 Name:		ytkit
 Version:	0.6.0
-Release:	15
+Release:	16
 Summary:	ytkit is Yoku-san no Tool KIT scripts.
 
 #Group:		

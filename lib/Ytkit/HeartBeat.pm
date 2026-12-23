@@ -26,7 +26,7 @@ use base "Ytkit";
 use Ytkit::IO;
 use Ytkit::MySQLServer;
 
-use Time::HiRes;
+use Time::HiRes qw{ usleep };
 use Time::Piece;
 
 use constant DELETE_ROW_LIMIT_GUIDE => 3000;
@@ -180,7 +180,7 @@ sub run
       $count= 0;
     }
 
-    sleep $self->{interval};
+    Time::HiRes::sleep($self->{interval});
   }
 }
 

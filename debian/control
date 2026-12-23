@@ -1,0 +1,14 @@
+Source: ytkit
+Section: utils
+Priority: optional
+Maintainer: yoku0825 <yoku0825@gmail.com>
+Build-Depends: debhelper-compat (= 13), make, perl, libtest-mocktime-perl
+Standards-Version: 4.6.2
+
+Package: ytkit
+Architecture: all
+Depends: ${misc:Depends}, ${perl:Depends},
+ libdbi-perl, libdbd-mysql-perl, libclone-perl, libjson-perl,
+ libterm-readkey-perl, libparallel-forkmanager-perl
+Description: Yoku-san no Tool KIT for MySQL
+ Command-line tools for MySQL administration and monitoring.

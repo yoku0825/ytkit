@@ -1,0 +1,5 @@
+ytkit (0.6.0-14) unstable; urgency=medium
+
+  * Initial Debian packaging.
+
+ -- yoku0825 <yoku0825@gmail.com>  Thu, 19 Nov 2026 11:45:00 +0900
